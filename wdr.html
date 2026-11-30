@@ -371,6 +371,25 @@ label + .help-links a:hover{color:#555 !important;}
 .flow-intro .txt > .zh{display:block;text-indent:0;margin:0;padding:0;}
 body.lang-zh .flow-intro .txt > br{display:none;}
 body.lang-zh .flow-intro .txt > strong{display:block;margin:0 0 2px;}
+
+/* v19: auto layout */
+label.logo-opt{min-width:0 !important;}
+label.logo-opt.off{background:#f1f3f5 !important;color:#999;border-color:#e0e4ea !important;}
+label.logo-opt input:disabled{cursor:not-allowed;}
+.lay-info{font-size:12.5px;color:#333;margin-bottom:6px;}
+.lay-info .al-code{display:inline-block;background:#fff3e0;border:1px solid #ff9900;color:#232f3e;font-weight:600;padding:0 8px;border-radius:4px;}
+.al-warn{color:#c0392b;}
+
+.bg-options{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+.bg-any{display:flex;align-items:center;justify-content:center;aspect-ratio:855/1368;max-height:200px;margin:0 auto;border-radius:5px;background:repeating-linear-gradient(45deg,#f7f9fc,#f7f9fc 8px,#eef1f5 8px,#eef1f5 16px);font-size:34px;}
+
+.logo-off label,.logo-off .hint:not(.logo-na){color:#aaa !important;}
+.logo-off input[type=text]{background:#f1f3f5 !important;color:#aaa;cursor:not-allowed;border-color:#e6e9ed !important;}
+.logo-na{color:#888 !important;font-style:italic;}
+
+/* v20: sticky bottom actions */
+.actions{position:sticky;bottom:0;z-index:90;margin-top:0 !important;padding:10px 14px !important;background:rgba(255,255,255,.97);border-top:1px solid #e0e4ea;box-shadow:0 -3px 10px rgba(35,47,62,.08);}
+.actions .cache-tip{margin-right:auto;align-self:center;font-size:11.5px;color:#999;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 </head>
@@ -503,7 +522,7 @@ body.lang-zh .flow-intro .txt > strong{display:block;margin:0 0 2px;}
 
 </div>
 
-<div class="actions">
+<div class="actions"><span class="cache-tip">💾 Auto-saved in this browser · 内容已自动保存在本浏览器</span>
   <button class="btn-clear" onclick="clearAll()">Clear All · 清空</button>
   <button class="btn-gen" onclick="downloadExcel()">⬇ Download Excel</button>
 </div>
@@ -598,6 +617,45 @@ function renderLayout(v){
   c.innerHTML=h;
 }
 
+
+const LAYOUT_NAMES={'1h1s':'1-line headline + 1-line subhead · 一行标题 + 一行副标题','1h2s':'1-line headline + 2-line subhead · 一行标题 + 两行副标题','2h0s':'2-line headline only · 两行标题','2h1s':'2-line headline + 1-line subhead · 两行标题 + 一行副标题'};
+function calcLayout(v){
+  const val=id=>(document.getElementById(v+'-'+id)?.value||'').trim();
+  const brand=val('brand'),hl=val('hl'),sh=val('sh');
+  const hLines=!hl?0:(hl.length<=16?1:2);
+  const shMax=hLines===2?23:46;
+  const sLines=!sh?0:(sh.length<=23?1:2);
+  const shOver=sh.length>shMax;
+  const hasBrand=!!brand&&(hl+' '+sh).toLowerCase().includes(brand.toLowerCase());
+  const code=hLines?hLines+'h'+sLines+'s':'';
+  const valid=!!LAYOUT_NAMES[code]&&!shOver;
+  return {brand,hl,sh,hLines,sLines,shMax,shOver,hasBrand,code,valid,logo:!hasBrand};
+}
+function autoLayout(v){
+  const L=calcLayout(v),$=id=>document.getElementById(v+'-'+id);
+  /* Sub-headline */
+  const shF=$('sh-field'),shIn=$('sh'),shc=$('shc');
+  shF.style.display=L.hLines?'':'none';
+  shIn.maxLength=L.shMax;
+  shc.textContent=L.sh.length+' / '+L.shMax;shc.className=L.sh.length>=L.shMax?'charcount over':'charcount';
+  shIn.classList.toggle('error',L.shOver);
+  if(L.hLines===1){shIn.setAttribute('data-req','true');$('sh-req').style.display='';$('sh-opt').style.display='none';
+    $('sh-hint').innerHTML='Required. Max 46 characters: ≤23 → 1 line, 24–46 → 2 lines. <span class="zh">· 必填，最多46字符：≤23字符为一行，24–46字符为两行。</span>';}
+  else{shIn.removeAttribute('data-req');$('sh-req').style.display='none';$('sh-opt').style.display='';
+    $('sh-hint').innerHTML='Max 23 characters, 1 line. <span class="zh">· 最多23字符，一行。</span>'+(L.shOver?' <span class="al-warn">⚠️ Too long · 超出字数</span>':'');}
+  /* Logo */
+  const lf=$('logo-field'),li=$('logo'),note=$('logo-note'),lr=$('logo-req');
+  if(lf){lf.classList.toggle('logo-off',!L.logo);note.style.display=L.logo?'none':'';lr.style.display=L.logo?'':'none';
+    li.disabled=!L.logo;if(L.logo)li.setAttribute('data-req','true');else{li.removeAttribute('data-req');li.value='';li.classList.remove('v-err');}}
+  /* Layout */
+  const code=L.valid?L.code:'';
+  $('layout').value=code;
+  const plc=$('placement')?.closest('.field');if(plc)plc.style.display=(code&&L.sLines)?'':'none';
+  $('disc-wrap').style.display=code?'':'none';
+  $('lay-prev').innerHTML=code&&LAYOUT_IMG[code]?'<img src="'+LAYOUT_IMG[code]+'" onclick="openLb(this.src)" title="Click to enlarge · 点击放大"/>':'';
+  $('lay-info').innerHTML=code?'Layout · 版式：<span class="al-code">'+LAYOUT_NAMES[code]+'</span>':(L.hLines&&!L.shOver&&L.hLines===1?'<span class="al-warn">Enter sub-headline to load layout. · 请填写副标题以匹配版式。</span>':'');
+}
+
 function cc(i,cid,mx){if(i.value.length>mx){i.value=i.value.substring(0,mx);}const e=document.getElementById(cid);if(!e)return;e.textContent=i.value.length+' / '+mx;e.className=i.value.length>=mx?'charcount over':'charcount';}
 
 function selectBg(v,val){
@@ -647,15 +705,14 @@ function buildHTML(flow,n){
   // ── Section 01: Copy ──
   let copyS=`
   <div class="section"><div class="section-title">01 &nbsp;Copy & Layout &nbsp;文案与版式</div>
-    <div class="row-3">
-      <div class="field"><label>Layout Option <span class="zh">· 版式选项</span> <span class="req">*</span></label>
-        <select id="${v}-layout" onchange="renderLayout('${v}')" data-req="true">
-          <option value="">-- Select · 请选择 --</option>
-          <option value="2h0s">2-line headline only · 两行标题</option>
-          <option value="2h1s">2-line headline + 1-line subhead · 两行标题 + 一行副标题</option>
-          <option value="1h2s">1-line headline + 2-line subhead · 一行标题 + 两行副标题</option>
-          <option value="1h1s">1-line headline + 1-line subhead · 一行标题 + 一行副标题</option>
-        </select></div>
+    <div class="field"><label>Brand Name <span class="zh">· 品牌名</span> <span class="req">*</span></label>
+      <input type="text" id="${v}-brand" placeholder="e.g. RENPHO" data-req="true" oninput="autoLayout('${v}')"/></div>
+    <div class="field"><label>Headline <span class="zh">· 标题</span> <span class="req">*</span></label>
+      <div class="in-cc"><input type="text" id="${v}-hl" placeholder="Max 32 characters" data-req="true" maxlength="32" oninput="cc(this,'${v}-hlc',32);autoLayout('${v}')"/><div class="charcount" id="${v}-hlc">0 / 32</div></div></div>
+    <div class="field" id="${v}-sh-field" style="display:none"><label>Sub-headline <span class="zh">· 副标题</span> <span class="req" id="${v}-sh-req">*</span><span class="opt" id="${v}-sh-opt" style="display:none">Optional · 选填</span></label>
+      <div class="in-cc"><input type="text" id="${v}-sh" placeholder="Sub-headline" maxlength="46" oninput="cc(this,'${v}-shc',+this.maxLength);autoLayout('${v}')"/><div class="charcount" id="${v}-shc">0 / 46</div></div>
+      <div class="hint" id="${v}-sh-hint"></div></div>
+    <div class="row-2">
       <div class="field" style="display:none"><label>Headline Placement <span class="zh">· 标题位置</span></label>
         <select id="${v}-placement">
           <option value="above">Above subhead · 标题在副标上方</option>
@@ -666,11 +723,12 @@ function buildHTML(flow,n){
           <option value="Black">Black · 黑色</option><option value="White">White · 白色</option>
         </select></div>
     </div>
-    <div class="lay-wrap"><div class="lay-prev" id="${v}-lay-prev"></div><div style="flex:1;min-width:0"><div id="${v}-layout-fields"></div><div id="${v}-disc-wrap" style="display:none"><div class="disc-col">
+    <input type="hidden" id="${v}-layout"/>
+    <div class="lay-wrap"><div class="lay-prev" id="${v}-lay-prev"></div><div style="flex:1;min-width:0"><div id="${v}-lay-info" class="lay-info"></div><div id="${v}-disc-wrap" style="display:none"><div class="disc-col">
       <div class="field"><label>Disclaimer <span class="zh">· 免责声明</span> <span class="opt">Optional · 选填</span></label>
         <div class="in-cc"><input type="text" id="${v}-disc" placeholder="Max ${dMax} characters, 1 line" maxlength="${dMax}" oninput="cc(this,'${v}-dc',${dMax});document.getElementById('${v}-disc-color').closest('.field').style.display=this.value.trim()?'':'none'"/><div class="charcount" id="${v}-dc">0 / ${dMax}</div></div></div>
-      <div class="field" style="display:none"><label>Disclaimer Color <span class="zh">· 免责声明文字颜色</span></label>
-        <select id="${v}-disc-color"><option value="Black">Black · 黑色</option><option value="White">White · 白色</option></select></div>
+      <div class="field" style="display:none"><label>Disclaimer Color <span class="zh">· 免责声明文字颜色</span> <span class="req">*</span></label>
+        <select id="${v}-disc-color" data-req="true"><option value="">-- Select · 请选择 --</option><option value="Black">Black · 黑色</option><option value="White">White · 白色</option></select></div>
     </div></div></div></div>
     ${vcNote}
     <div class="hint" style="margin-top:8px;font-style:italic">
@@ -720,6 +778,9 @@ function buildHTML(flow,n){
         <div class="bg-opt" data-value="Spotlight" onclick="selectBg('${v}','Spotlight')">
           <img src="${SPOT_IMG}" alt="Spotlight"/>
           <div class="bg-label">Spotlight <span class="zh">· 聚光</span></div></div>
+        <div class="bg-opt" data-value="Designer's choice" onclick="selectBg('${v}','Designer\'s choice')">
+          <div class="bg-any">🎨</div>
+          <div class="bg-label">Not specified, decided by designer <span class="zh">· 不指定，由设计师决定</span></div></div>
       </div></div>`;
     bgFileField='';
   } else if(isVid){
@@ -777,9 +838,10 @@ function buildHTML(flow,n){
     <div class="spec-notes-section" style="margin-top:12px">
       <div class="spec-notes-title">📋 File Names (files sent via email) · 素材文件名（素材随邮件发送）</div>
       ${bgFileField}
-      <div class="field" style="margin-top:8px">
-        <label>Logo File Name <span class="zh">· 品牌标志文件名</span> <span class="opt">Optional (recommended) · 选填（建议提供）</span></label>
-        <input type="text" id="${v}-logo" placeholder="File name · 文件名"/>
+      <div class="field" style="margin-top:8px" id="${v}-logo-field">
+        <label>Logo File Name <span class="zh">· Logo 文件名</span> <span class="req" id="${v}-logo-req">*</span></label>
+        <input type="text" id="${v}-logo" placeholder="File name · 文件名" data-req="true"/>
+        <div class="hint logo-na" id="${v}-logo-note" style="display:none">Not applicable — headline already contains the brand name; logo not added to avoid repetition. <span class="zh">· 不适用：标题中已包含品牌名，为避免重复不添加 Logo。</span></div>
         <div class="hint">Transparent PNG · 400 × 400 px. Up to 2 for co-branded campaigns. <span class="zh">· 透明底 PNG，联名最多 2 个。</span></div></div>
       ${extraFiles}
       <div class="field" style="margin-top:8px;display:none" id="${v}-track-file-field">
@@ -801,7 +863,7 @@ function addCreative(f){
   if(n>=MAX){alert('Max '+MAX+' versions. · 最多 '+MAX+' 套。');return;}
   if(!counts[f])counts[f]=0;counts[f]++;
   const d=document.createElement('div');d.innerHTML=buildHTML(f,counts[f]);
-  c.appendChild(d.firstElementChild);updBtn(f);
+  c.appendChild(d.firstElementChild);updBtn(f);autoLayout(f+counts[f]);
 }
 function removeCreative(f,n){document.getElementById('c-'+f+'-'+n)?.remove();updBtn(f);}
 function updBtn(f){const n=document.getElementById('creatives-'+f)?.querySelectorAll('.version-block').length||0;const b=document.querySelector('#tab-'+f+' .add-btn');if(b)b.disabled=n>=MAX;}
@@ -847,6 +909,8 @@ function validateForm(){
         const row=rs[0].closest('.choice-row');errs.push({el:row,msg:fieldName(row)});markErr(rs[0],row);
       }
     });
+    autoLayout(v);
+    if(document.getElementById(v+'-hl')?.value.trim()&&!document.getElementById(v+'-layout').value&&!document.getElementById(v+'-sh').classList.contains('error')){const sh=document.getElementById(v+'-sh');if(!errs.some(x=>x.el===sh)){errs.push({el:sh,msg:fieldName(sh)});markErr(sh);}}
     // format errors
     b.querySelectorAll('input.error').forEach(el=>{if(vis(el)&&!errs.some(x=>x.el===el))errs.push({el,msg:fieldName(el)+' — invalid format · 格式不正确'});el.classList.add('v-err');});
   });
@@ -937,6 +1001,7 @@ async function downloadExcel(){
       r.getCell(i).alignment={vertical:'middle',wrapText:true};
       r.getCell(i).border=bdr;
     }
+    return r.number;
   }
   function blank(){const r=ws.addRow(['']);r.height=8;}
 
@@ -955,8 +1020,10 @@ async function downloadExcel(){
   addInfo('Generated: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}));
   blank();
 
+  const R={};
   pane.querySelectorAll('.version-block').forEach((b,idx)=>{
     const n=idx+1,v=fid+n;
+    const K=(k,row)=>{if(idx===0)R[k]=row;};
     const g=id=>{const el=document.getElementById(v+'-'+id);return el?el.value.trim():'';};
     const selText=id=>{const el=document.getElementById(v+'-'+id);const o=el?.selectedOptions?.[0];return o?(o.dataset.orig||o.text):'—';};
 
@@ -964,24 +1031,20 @@ async function downloadExcel(){
 
     /* 01 Copy & Layout */
     addSection('01  COPY & LAYOUT · 文案与版式');
-    addRow('Layout Option · 版式',selText('layout'),cL,cV);
-    if(g('layout')&&g('layout')!=='2h0s') addRow('Headline Placement · 标题位置',selText('placement'),cL,cV);
+    const LL=calcLayout(v);
+    K('brand',addRow('Brand Name · 品牌名',g('brand'),cL,cV));
+    K('layout',addRow('Layout Option · 版式',LAYOUT_NAMES[g('layout')]||'—',cL,cV));
+    if(LL.sLines) addRow('Headline Placement · 标题位置',selText('placement'),cL,cV);
     addRow('Text Color · 文字颜色',selText('color'),cL,cV);
-    for(let j=1;j<=4;j++){
-      const x=g('hl'+j);
-      if(x) addRow('Headline Line '+j+' · 标题第'+j+'行',x,cL,cV);
-    }
-    for(let j=1;j<=4;j++){
-      const x=g('sh'+j);
-      if(x) addRow('Sub-headline Line '+j+' · 副标题第'+j+'行',x,cL,cV);
-    }
+    K('hl',addRow('Headline · 标题',g('hl'),cL,cV));
+    K('sh',addRow('Sub-headline · 副标题',g('sh')||'N/A',cL,cV));
     const disc=g('disc');
-    addRow('Disclaimer · 免责声明',disc||'N/A',cL,cV);
+    K('disc',addRow('Disclaimer · 免责声明',disc||'N/A',cL,cV));
     if(disc) addRow('Disclaimer Color · 免责声明文字颜色',selText('disc-color'),cL,cV);
 
     /* 02 Campaign Assets */
     addSection('02  CAMPAIGN ASSETS · 广告素材信息');
-    addRow('Featured ASIN · 主推 ASIN',g('hero')||'N/A',aL,aV);
+    K('hero',addRow('Featured ASIN · 主推 ASIN',g('hero')||'N/A',aL,aV));
     const trackMethod=b.querySelector('input[name="track_method_'+v+'"]:checked')?.value||'';
     if(trackMethod==='direct'){
       addRow('Tracking ASIN(s) · 追踪 ASIN',g('track'),aL,aV);
@@ -991,19 +1054,19 @@ async function downloadExcel(){
     } else {
       addRow('Tracking ASIN(s) · 追踪 ASIN','—',aL,aV);
     }
-    addRow('Landing Page URL · 落地页链接',g('url'),aL,aV);
+    K('url',addRow('Landing Page URL · 落地页链接',g('url'),aL,aV));
 
     /* 03 Creative Files */
     addSection('03  CREATIVE FILES · 素材文件');
     const bgTpl=g('bg-val'), bgFile=g('bg');
-    if(document.getElementById(v+'-bg-val')){const m={Gradient:'Gradient · 渐变',Spotlight:'Spotlight · 聚光',Textured:'Textured · 纹理'};addRow('Background Template · 背景模板',m[bgTpl]||bgTpl||'—',fL,fV);}
+    if(document.getElementById(v+'-bg-val')){const m={Gradient:'Gradient · 渐变',Spotlight:'Spotlight · 聚光',Textured:'Textured · 纹理',"Designer's choice":'Not specified, decided by designer · 不指定，由设计师决定'};K('bg',addRow('Background Template · 背景模板',m[bgTpl]||bgTpl||'—',fL,fV));}
     if(bgFile) addRow('Background File Name · 背景文件名',bgFile,fL,fV);
     const fm=b.querySelector('input[name="file_method_'+v+'"]:checked')?.value||'';
     addRow('File Delivery · 素材提交方式',fm==='attachment'?'Email Attachment · 邮件附件':fm==='link'?'Download Link · 下载链接':'—',fL,fV);
     const fl=g('file-link');
     if(fm==='link'&&fl) addRow('File Link · 文件链接',fl,fL,fV);
     const logo=g('logo');
-    addRow('Logo File Name · 品牌标志文件名',logo||'—',fL,fV);
+    K('logo',addRow('Logo File Name · Logo 文件名',LL.logo?(logo||'—'):'N/A (brand name in headline · 标题已含品牌名)',fL,fV));
     const vid=g('video');if(vid) addRow('Video File Name · 视频文件名',vid,fL,fV);
     const pi=g('prodimg');if(pi) addRow('Product Images File Name · 产品图文件名',pi,fL,fV);
 
@@ -1020,17 +1083,110 @@ async function downloadExcel(){
     c.alignment={horizontal:'center',vertical:'middle'};
   });
 
+
+  /* ── CR Blurb sheet (formulas linked to WDR Creative) ── */
+  const bs=wb.addWorksheet('CR Blurb',{views:[{showGridLines:false}]});
+  bs.columns=[{width:24},{width:70}];
+  const SN="'WDR Creative'!";
+  const ref=k=>R[k]?SN+'$B$'+R[k]:'""';
+  const isTpl=fid==='st'||fid==='vt';
+  const B=[];
+  const line=(label,formula,opt)=>B.push({label,formula,opt:opt||{}});
+  line('','#WDR #CNCB',{bold:true,color:'FF0972D3'});
+  line('',null);
+  line('','Hi Team,');
+  line('',null);
+  line('',{formula:'"Please find below the WDR campaign Creative Request for "&'+ref('brand')+'&"."'});
+  line('',null);
+  const en=x=>'IFERROR(LEFT('+x+',FIND(" · ",'+x+')-1),'+x+')';
+  const cnt=x=>'IF(OR('+x+'="",'+x+'="N/A"),"N/A",'+x+'&" ("&LEN('+x+')&" chars)")';
+  line('Creative Format:',flowName);
+  line('Brand Name:',{formula:ref('brand')});
+  line('Layout:',{formula:en(ref('layout'))});
+  line('Headline:',{formula:cnt(ref('hl'))});
+  line('Sub-headline:',{formula:cnt(ref('sh'))});
+  line('Disclaimer:',{formula:cnt(ref('disc'))});
+  line('',null);
+  line('Hero ASIN:',{formula:ref('hero')});
+  line('Landing Page:',{formula:ref('url')});
+  line('',null);
+  line('Add Logo:',{formula:R.logo?'IF(LEFT('+ref('logo')+',3)="N/A","No (brand name already in headline)","Yes")':'"Yes"'});
+  if(isTpl) line('Background Template Preference:',{formula:en(ref('bg'))});
+  line('',null);
+  line('Please find assets through:','');
+  line('',null);
+  line('','Thanks!');
+  const t=bs.addRow(['CR Blurb — select A2:B'+(B.length+1)+' (or Name Box: CR_Blurb) and press Ctrl+C to copy with formatting','']);
+  bs.mergeCells(t.number,1,t.number,2);
+  t.getCell(1).font={name:F,size:9,italic:true,color:{argb:'FF999999'}};
+  const first=t.number+1;
+  B.forEach(x=>{
+    const r=bs.addRow([x.label, x.formula===null?'':x.formula]);
+    r.getCell(1).font={name:F,size:11,bold:true,color:{argb:'FF232F3E'}};
+    r.getCell(1).alignment={vertical:'top'};
+    r.getCell(2).font={name:F,size:11,bold:!!x.opt.bold,color:{argb:x.opt.color||'FF222222'}};
+    r.getCell(2).alignment={vertical:'top',wrapText:true};
+    if(!x.label&&x.formula!==null){bs.mergeCells(r.number,1,r.number,2);r.getCell(1).value=x.formula;r.getCell(1).font=r.getCell(2).font;r.getCell(1).alignment={wrapText:true};}
+  });
+  wb.definedNames.add("'CR Blurb'!$A$"+first+":$B$"+(first+B.length-1),'CR_Blurb');
+  bs.pageSetup.printArea='A'+first+':B'+(first+B.length-1);
+
   /* Download */
   const buf=await wb.xlsx.writeBuffer();
   const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;
-  a.download='WDR - Creative Intake - '+flowName+' - '+new Date().toISOString().slice(0,10)+'.xlsx';
+  const brandName=(document.querySelector('.tab-pane.active [id$="-brand"]')?.value||'').trim().replace(/[\\/:*?"<>|]/g,'')||'Brand';
+  a.download='WDR - Creative Intake - '+brandName+' - '+flowName+' - '+new Date().toISOString().slice(0,10)+'.xlsx';
   a.click();
   URL.revokeObjectURL(url);
 }
-function clearAll(){if(!confirm('Clear all? · 确认清空？'))return;['st','sc','vt','vc'].forEach(f=>{const c=document.getElementById('creatives-'+f);if(c)c.innerHTML='';counts[f]=0;addCreative(f);});}
+
+function clearAll(){if(!confirm('Clear all? · 确认清空？'))return;try{localStorage.removeItem(CACHE_KEY);}catch(e){}['st','sc','vt','vc'].forEach(f=>{const c=document.getElementById('creatives-'+f);if(c)c.innerHTML='';counts[f]=0;addCreative(f);});}
+
+/* ── v20: auto-save to browser cache ── */
+const CACHE_KEY='wdr-intake-cache-v1';
+let _restoring=false;
+function saveCache(){
+  if(_restoring)return;
+  const d={tab:document.querySelector('.tab-pane.active')?.id||'',f:{},r:{}};
+  document.querySelectorAll('.page input, .page select, .page textarea').forEach(el=>{
+    if(el.type==='radio'){if(el.checked&&el.name)d.r[el.name]=el.value;return;}
+    if(el.type==='checkbox'||!el.id)return;
+    if(el.value)d.f[el.id]=el.value;
+  });
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify(d));}catch(e){}
+}
+function restoreCache(){
+  let d;try{d=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');}catch(e){}
+  if(!d)return;
+  _restoring=true;
+  try{
+    Object.entries(d.f||{}).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.value=val;});
+    Object.entries(d.r||{}).forEach(([n,val])=>{const el=document.querySelector('input[type=radio][name="'+n+'"][value="'+val+'"]');if(el)el.checked=true;});
+    document.querySelectorAll('.version-block').forEach(b=>{
+      const v=b.id.replace(/^c-(\w+)-(\d+)$/,'$1$2');
+      const $=id=>document.getElementById(v+'-'+id);
+      if($('bg-val')?.value)selectBg(v,$('bg-val').value);
+      toggleTrackMethod(v);toggleFileMethod(v);
+      if(d.f[v+'-track'])$('track').value=d.f[v+'-track'];
+      if(d.f[v+'-track-file'])$('track-file').value=d.f[v+'-track-file'];
+      if(d.f[v+'-file-link'])$('file-link').value=d.f[v+'-file-link'];
+      [['hl','hlc',32],['disc','dc',21]].forEach(([i,c,m])=>{if($(i))cc($(i),v+'-'+c,m);});
+      autoLayout(v);
+      if($('sh'))cc($('sh'),v+'-shc',$('sh').maxLength);
+      const dc=$('disc-color')?.closest('.field');if(dc)dc.style.display=$('disc')?.value.trim()?'':'none';
+      ['hero','track'].forEach(k=>{const i=$(k);if(i&&i.value.trim())validateAsin(i,v+'-'+k+'-err');});
+      if($('url')?.value.trim())validateUrl(v);
+    });
+    if(d.tab&&document.getElementById(d.tab))switchTab(d.tab.replace('tab-',''));
+  }finally{_restoring=false;}
+}
+document.addEventListener('input',e=>{if(e.target.closest('.page'))saveCache();});
+document.addEventListener('change',e=>{if(e.target.closest('.page'))saveCache();});
+document.addEventListener('click',e=>{if(e.target.closest('.bg-opt,.tab-btn'))setTimeout(saveCache,0);});
+restoreCache();
 
 </script>
 
