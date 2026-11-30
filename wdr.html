@@ -390,6 +390,28 @@ label.logo-opt input:disabled{cursor:not-allowed;}
 /* v20: sticky bottom actions */
 .actions{position:sticky;bottom:0;z-index:90;margin-top:0 !important;padding:10px 14px !important;background:rgba(255,255,255,.97);border-top:1px solid #e0e4ea;box-shadow:0 -3px 10px rgba(35,47,62,.08);}
 .actions .cache-tip{margin-right:auto;align-self:center;font-size:11.5px;color:#999;}
+.hint.spec-hl{color:#b45309 !important;font-weight:600;border-left:3px solid #ff9900;padding-left:8px;}
+.hint.spec-hl .zh{color:#b45309 !important;}
+body.lang-en .hm-doc .zh, body.lang-en .hm-doc .lang-zh{display:revert !important;}
+/* v21: section 01 two-column */
+.row-2 > .field input[id$="-brand"]{max-width:none;}
+
+
+/* v22: uniform field widths — counter sits inside the input */
+.pane-main{--fw:260px;}
+.pane-main .field{max-width:none !important;}
+.pane-main .row-2,.pane-main .spec-notes-section,.pane-main [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:var(--fw) var(--fw) !important;column-gap:16px !important;}
+.pane-main .field input[type=text],.pane-main .field select,.pane-main .track-sub input{width:var(--fw) !important;max-width:100% !important;min-width:0;box-sizing:border-box;display:block;}
+.pane-main .in-cc{position:relative !important;display:block !important;width:var(--fw) !important;max-width:100% !important;}
+.pane-main .in-cc > input[type=text]{width:100% !important;padding-right:58px !important;}
+.pane-main .in-cc > .charcount{position:absolute !important;right:10px;top:50%;transform:translateY(-50%);margin:0 !important;font-size:11.5px;pointer-events:none;background:transparent;}
+
+mark.hl-spec{background:#ffe0a8;color:#5a3a00;padding:0 3px;border-radius:3px;font-weight:600;}
+
+.sla-table tr.rev td{background:#fff !important;font-weight:600;color:#232f3e;border-top:1px solid #e0e4ea;}
+
+/* v23: spec highlight — subtle tag style */
+mark.hl-spec{background:none !important;color:#b45309 !important;font-weight:600;padding:0;border-radius:0;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 </head>
@@ -427,7 +449,8 @@ label.logo-opt input:disabled{cursor:not-allowed;}
     <tr><td>Ad Policy Review · 广告政策审核</td><td>2 BD</td></tr>
     <tr><td>Trafficking · 投放上线</td><td>1 BD</td></tr>
     <tr><td>Trafficking Review · 投放审核</td><td>1 BD</td></tr>
-    <tr class="total"><td>Total · 总计</td><td>8 BD</td></tr></table>
+    <tr class="total"><td>Total · 总计</td><td>8 BD</td></tr>
+    <tr class="rev"><td>Revision Rounds · 修改轮数</td><td>1 round · 1 轮</td></tr></table>
     <div class="sla-note">⏱ SLA starts after assets pass initial review · SLA 起算点：素材提交审核无误后
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e0e4ea">
         <div style="font-size:12px;font-weight:700;color:#1e3a5f;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">📝 Headline & Sub-headline Guidelines · 标题与副标题规范</div>
@@ -453,7 +476,8 @@ label.logo-opt input:disabled{cursor:not-allowed;}
     <tr><td>Ad Policy Review · 广告政策审核</td><td>2 BD</td></tr>
     <tr><td>Trafficking · 投放上线</td><td>1 BD</td></tr>
     <tr><td>Trafficking Review · 投放审核</td><td>1 BD</td></tr>
-    <tr class="total"><td>Total · 总计</td><td>9 BD</td></tr></table>
+    <tr class="total"><td>Total · 总计</td><td>9 BD</td></tr>
+    <tr class="rev"><td>Revision Rounds · 修改轮数</td><td>2 rounds · 2 轮</td></tr></table>
     <div class="sla-note">⏱ SLA starts after assets pass initial review · SLA 起算点：素材提交审核无误后
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e0e4ea">
         <div style="font-size:12px;font-weight:700;color:#1e3a5f;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">📝 Headline & Sub-headline Guidelines · 标题与副标题规范</div>
@@ -504,7 +528,8 @@ label.logo-opt input:disabled{cursor:not-allowed;}
     <tr><td>Ad Policy Review · 广告政策审核</td><td>2 BD</td></tr>
     <tr><td>Trafficking · 投放上线</td><td>1 BD</td></tr>
     <tr><td>Trafficking Review · 投放审核</td><td>1 BD</td></tr>
-    <tr class="total"><td>Total · 总计</td><td>12–14 BD</td></tr></table>
+    <tr class="total"><td>Total · 总计</td><td>12–14 BD</td></tr>
+    <tr class="rev"><td>Revision Rounds · 修改轮数</td><td>2 rounds · 2 轮</td></tr></table>
       
     <div style="background:#f0f9ff;border-left:3px solid #0369a1;border-radius:0 6px 6px 0;padding:7px 12px;margin-top:8px;font-size:12px;color:#0c4a6e;line-height:1.65"><div class="lang-en"><strong>ℹ️ Video Asset Guidelines:</strong> Start/end slates are fully produced by Amazon Creative Services. Advertisers provide the video asset and original source imagery — Amazon CS will adapt them into the slate format. Video duration: <strong>6–8 seconds including start/end slates</strong>. If minor trimming is needed, CS will handle it.</div><div class="lang-zh" style="margin-top:4px"><strong>ℹ️ 视频素材说明：</strong>片头/片尾画面由 Amazon Creative Services 团队完成制作。广告主需提供视频素材和原始源图，CS 团队将其适配为片头/片尾格式。视频时长：<strong>含片头片尾共 6–8 秒</strong>。如需轻微剪辑，CS 团队会代为处理。</div></div>
     <div class="sla-note">⏱ SLA starts after assets pass initial review · SLA 起算点：素材提交审核无误后
@@ -623,8 +648,8 @@ function calcLayout(v){
   const val=id=>(document.getElementById(v+'-'+id)?.value||'').trim();
   const brand=val('brand'),hl=val('hl'),sh=val('sh');
   const hLines=!hl?0:(hl.length<=16?1:2);
-  const shMax=hLines===2?23:46;
-  const sLines=!sh?0:(sh.length<=23?1:2);
+  const shMax=23;
+  const sLines=sh?1:0;
   const shOver=sh.length>shMax;
   const hasBrand=!!brand&&(hl+' '+sh).toLowerCase().includes(brand.toLowerCase());
   const code=hLines?hLines+'h'+sLines+'s':'';
@@ -640,9 +665,9 @@ function autoLayout(v){
   shc.textContent=L.sh.length+' / '+L.shMax;shc.className=L.sh.length>=L.shMax?'charcount over':'charcount';
   shIn.classList.toggle('error',L.shOver);
   if(L.hLines===1){shIn.setAttribute('data-req','true');$('sh-req').style.display='';$('sh-opt').style.display='none';
-    $('sh-hint').innerHTML='Required. Max 46 characters: ≤23 → 1 line, 24–46 → 2 lines. <span class="zh">· 必填，最多46字符：≤23字符为一行，24–46字符为两行。</span>';}
+    $('sh-hint').innerHTML=L.shOver?'<span class="al-warn">⚠️ Too long · 超出字数</span>':'';}
   else{shIn.removeAttribute('data-req');$('sh-req').style.display='none';$('sh-opt').style.display='';
-    $('sh-hint').innerHTML='Max 23 characters, 1 line. <span class="zh">· 最多23字符，一行。</span>'+(L.shOver?' <span class="al-warn">⚠️ Too long · 超出字数</span>':'');}
+    $('sh-hint').innerHTML=L.shOver?'<span class="al-warn">⚠️ Too long · 超出字数</span>':'';}
   /* Logo */
   const lf=$('logo-field'),li=$('logo'),note=$('logo-note'),lr=$('logo-req');
   if(lf){lf.classList.toggle('logo-off',!L.logo);note.style.display=L.logo?'none':'';lr.style.display=L.logo?'':'none';
@@ -650,10 +675,8 @@ function autoLayout(v){
   /* Layout */
   const code=L.valid?L.code:'';
   $('layout').value=code;
-  const plc=$('placement')?.closest('.field');if(plc)plc.style.display=(code&&L.sLines)?'':'none';
-  $('disc-wrap').style.display=code?'':'none';
-  $('lay-prev').innerHTML=code&&LAYOUT_IMG[code]?'<img src="'+LAYOUT_IMG[code]+'" onclick="openLb(this.src)" title="Click to enlarge · 点击放大"/>':'';
-  $('lay-info').innerHTML=code?'Layout · 版式：<span class="al-code">'+LAYOUT_NAMES[code]+'</span>':(L.hLines&&!L.shOver&&L.hLines===1?'<span class="al-warn">Enter sub-headline to load layout. · 请填写副标题以匹配版式。</span>':'');
+  const plc=$('plc-field');if(plc)plc.style.display=L.sh?'':'none';
+  /* layout shown in Excel only */
 }
 
 function cc(i,cid,mx){if(i.value.length>mx){i.value=i.value.substring(0,mx);}const e=document.getElementById(cid);if(!e)return;e.textContent=i.value.length+' / '+mx;e.className=i.value.length>=mx?'charcount over':'charcount';}
@@ -700,36 +723,40 @@ function validateUrl(v){
 function buildHTML(flow,n){
   const v=flow+n, isVid=flow==='vt'||flow==='vc', isCust=flow==='sc'||flow==='vc';
   const dMax=21;
-  const vcNote=flow==='vc'?'<div style="margin-top:6px;padding:5px 10px;background:#fff5f5;border-radius:5px;border-left:3px solid #e53e3e;font-size:11.5px;color:#7b1a1a">⚠️ Copy appears on start/end slate only — not during video playback. <span class="zh">· 文案仅显示在片头/片尾画面，视频播放时不显示。</span></div>':'';
+  const vcNote=flow==='vc'?'<div style="margin-top:6px;padding:5px 10px;background:#fff5f5;border-radius:5px;border-left:3px solid #e53e3e;font-size:13.5px;color:#7b1a1a">⚠️ Copy appears on start/end slate only — not during video playback. <span class="zh">· 文案仅显示在片头/片尾画面，视频播放时不显示。</span></div>':'';
 
   // ── Section 01: Copy ──
   let copyS=`
   <div class="section"><div class="section-title">01 &nbsp;Copy & Layout &nbsp;文案与版式</div>
-    <div class="field"><label>Brand Name <span class="zh">· 品牌名</span> <span class="req">*</span></label>
+    <div class="row-2">
+      <div class="field"><label>Brand Name <span class="zh">· 品牌名</span> <span class="req">*</span></label>
       <input type="text" id="${v}-brand" placeholder="e.g. RENPHO" data-req="true" oninput="autoLayout('${v}')"/></div>
+    </div>
+    <div class="row-2">
     <div class="field"><label>Headline <span class="zh">· 标题</span> <span class="req">*</span></label>
       <div class="in-cc"><input type="text" id="${v}-hl" placeholder="Max 32 characters" data-req="true" maxlength="32" oninput="cc(this,'${v}-hlc',32);autoLayout('${v}')"/><div class="charcount" id="${v}-hlc">0 / 32</div></div></div>
-    <div class="field" id="${v}-sh-field" style="display:none"><label>Sub-headline <span class="zh">· 副标题</span> <span class="req" id="${v}-sh-req">*</span><span class="opt" id="${v}-sh-opt" style="display:none">Optional · 选填</span></label>
-      <div class="in-cc"><input type="text" id="${v}-sh" placeholder="Sub-headline" maxlength="46" oninput="cc(this,'${v}-shc',+this.maxLength);autoLayout('${v}')"/><div class="charcount" id="${v}-shc">0 / 46</div></div>
-      <div class="hint" id="${v}-sh-hint"></div></div>
-    <div class="row-2">
-      <div class="field" style="display:none"><label>Headline Placement <span class="zh">· 标题位置</span></label>
-        <select id="${v}-placement">
-          <option value="above">Above subhead · 标题在副标上方</option>
-          <option value="below">Below subhead · 标题在副标下方</option>
-        </select></div>
-      <div class="field"><label>Text Color <span class="zh">· 文字颜色</span> <span class="req">*</span></label>
+      <div class="field"><label>Headline Text Color <span class="zh">· 标题文字颜色</span> <span class="req">*</span></label>
         <select id="${v}-color" data-req="true">
           <option value="Black">Black · 黑色</option><option value="White">White · 白色</option>
         </select></div>
     </div>
+    <div class="row-2">
+    <div class="field" id="${v}-sh-field" style="display:none"><label>Sub-headline <span class="zh">· 副标题</span> <span class="req" id="${v}-sh-req">*</span><span class="opt" id="${v}-sh-opt" style="display:none">Optional · 选填</span></label>
+      <div class="in-cc"><input type="text" id="${v}-sh" placeholder="Sub-headline" maxlength="23" oninput="cc(this,'${v}-shc',+this.maxLength);autoLayout('${v}')"/><div class="charcount" id="${v}-shc">0 / 23</div></div>
+      <div class="hint" id="${v}-sh-hint"></div></div>
+      <div class="field" id="${v}-plc-field" style="display:none"><label>Headline Placement <span class="zh">· 标题位置</span></label>
+        <select id="${v}-placement">
+          <option value="above">Above subhead · 标题在副标上方</option>
+          <option value="below">Below subhead · 标题在副标下方</option>
+        </select></div>
+    </div>
     <input type="hidden" id="${v}-layout"/>
-    <div class="lay-wrap"><div class="lay-prev" id="${v}-lay-prev"></div><div style="flex:1;min-width:0"><div id="${v}-lay-info" class="lay-info"></div><div id="${v}-disc-wrap" style="display:none"><div class="disc-col">
+    <div class="row-2" id="${v}-disc-wrap">
       <div class="field"><label>Disclaimer <span class="zh">· 免责声明</span> <span class="opt">Optional · 选填</span></label>
         <div class="in-cc"><input type="text" id="${v}-disc" placeholder="Max ${dMax} characters, 1 line" maxlength="${dMax}" oninput="cc(this,'${v}-dc',${dMax});document.getElementById('${v}-disc-color').closest('.field').style.display=this.value.trim()?'':'none'"/><div class="charcount" id="${v}-dc">0 / ${dMax}</div></div></div>
       <div class="field" style="display:none"><label>Disclaimer Color <span class="zh">· 免责声明文字颜色</span> <span class="req">*</span></label>
         <select id="${v}-disc-color" data-req="true"><option value="">-- Select · 请选择 --</option><option value="Black">Black · 黑色</option><option value="White">White · 白色</option></select></div>
-    </div></div></div></div>
+    </div>
     ${vcNote}
     <div class="hint" style="margin-top:8px;font-style:italic">
       Character limits are strictly enforced — no exceptions. Character widths vary ("W" is wider than "i"), adjustments may be needed during design and we will communicate with you promptly.<br>
@@ -788,25 +815,25 @@ function buildHTML(flow,n){
     bgFileField=`<div class="field" style="margin-top:8px">
       <label>Background Image File Name <span class="zh">· 背景图文件名 (start/end slate · 片头/片尾)</span> <span class="req">*</span></label>
       <input type="text" id="${v}-bg" placeholder="File name · 文件名" data-req="true"/>
-      <div class="hint">854 × 1368 px. For start/end slate only. <span class="zh">· 仅用于片头/片尾画面。</span></div></div>`;
+      <div class="hint spec-hl">854 × 1368 px. For start/end slate only. <b>No text allowed.</b> <span class="zh">· 仅用于片头/片尾画面。禁止包含文字。</span></div></div>`;
   } else {
     bgSelector='';
     bgFileField=`<div class="field" style="margin-top:8px">
       <label>Background Image File Name <span class="zh">· 背景图文件名</span> <span class="req">*</span></label>
       <input type="text" id="${v}-bg" placeholder="File name · 文件名" data-req="true"/>
-      <div class="hint">Layered .PSD · 855 × 1368 px · high-resolution. Lifestyle or ASIN-based imagery. <span class="zh">· 须为高分辨率分层 PSD，可用 lifestyle 或产品图。</span></div></div>`;
+      <div class="hint spec-hl">Layered .PSD · 855 × 1368 px · high-resolution. Lifestyle or ASIN-based imagery. <span class="zh">· 须为高分辨率分层 PSD，可用 lifestyle 或产品图。</span></div></div>`;
   }
 
   if(isVid&&isCust){
     extraFiles=`<div class="field" style="margin-top:8px">
       <label>Video File Name <span class="zh">· 视频文件名</span> <span class="req">*</span></label>
       <input type="text" id="${v}-video" placeholder="File name · 文件名" data-req="true"/>
-      <div class="hint">854 × 1368 px · MP4 (H.264) · 6–8 sec incl. start/end slates · 1,500–4,500 kbps · 24 fps · Audio AAC 300 kbps<br><span class="zh">含片头片尾共 6–8 秒；片头/片尾 slate 图 854 × 1368 px。</span></div></div>`;
+      <div class="hint spec-hl">854 × 1368 px · MP4 (H.264) · 6–8 sec incl. start/end slates · 1,500–4,500 kbps · 24 fps · Audio AAC 300 kbps · <b>No text allowed</b> <span class="zh">· 禁止包含文字</span><br><span class="zh">含片头片尾共 6–8 秒；片头/片尾 slate 图 854 × 1368 px。</span></div></div>`;
   } else if(isVid){
     extraFiles=`<div class="field" style="margin-top:8px">
       <label>Product Images File Name <span class="zh">· 产品图文件名</span> <span class="req">*</span></label>
       <input type="text" id="${v}-prodimg" placeholder="File name · 文件名" data-req="true"/>
-      <div class="hint">Hi-res PNG / PSD, white or transparent bg. CS produces video. <span class="zh">· 高分辨率，白底/透明底。CS 负责制作视频。</span></div></div>`;
+      <div class="hint spec-hl">Hi-res PNG / PSD, white or transparent bg. CS produces video. <span class="zh">· 高分辨率，白底/透明底。CS 负责制作视频。</span> · <b>No text allowed</b> <span class="zh">· 禁止包含文字</span></div></div>`;
   }
   if(!isVid&&!isCust){
     extraFiles=`<div class="field" style="margin-top:8px">
@@ -817,10 +844,6 @@ function buildHTML(flow,n){
 
   let fileS=`
   <div class="section"><div class="section-title">03 &nbsp;Creative Files &nbsp;素材文件提交</div>
-    <div style="background:#fff5f5;border-left:3px solid #e53e3e;border-radius:0 6px 6px 0;padding:6px 11px;margin-bottom:12px;font-size:12px;color:#7b1a1a;line-height:1.6">
-      ⚠️ <b>No text in images or videos</b> — all copy (headline, sub-headline, disclaimer) is rendered by the template system, not embedded in your assets.<br>
-      <span style="color:#999;font-size:11px">图片和视频素材中不可包含任何文字 — 所有文案由系统模板统一渲染，请勿在素材中嵌入文字。</span>
-    </div>
     ${bgSelector}
     <div class="file-box" style="margin-top:12px">
       <div class="file-box-title">素材提交方式 &nbsp;·&nbsp; How to Provide Files <span class="req">*</span></div>
@@ -842,12 +865,16 @@ function buildHTML(flow,n){
         <label>Logo File Name <span class="zh">· Logo 文件名</span> <span class="req" id="${v}-logo-req">*</span></label>
         <input type="text" id="${v}-logo" placeholder="File name · 文件名" data-req="true"/>
         <div class="hint logo-na" id="${v}-logo-note" style="display:none">Not applicable — headline already contains the brand name; logo not added to avoid repetition. <span class="zh">· 不适用：标题中已包含品牌名，为避免重复不添加 Logo。</span></div>
-        <div class="hint">Transparent PNG · 400 × 400 px. Up to 2 for co-branded campaigns. <span class="zh">· 透明底 PNG，联名最多 2 个。</span></div></div>
+        <div class="${isVid?'hint':'hint spec-hl'}">Transparent PNG · 400 × 400 px. Up to 2 for co-branded campaigns. <span class="zh">· 透明底 PNG，联名最多 2 个。</span></div></div>
       ${extraFiles}
       <div class="field" style="margin-top:8px;display:none" id="${v}-track-file-field">
         <label>Tracking ASIN List File Name <span class="zh">· 追踪 ASIN 清单文件名</span> <span class="req">*</span></label>
         <input type="text" id="${v}-track-file" placeholder="File name · 文件名"/>
         <div class="hint">The ASIN list file attached via the delivery method above. <span class="zh">· 通过上方提交方式提供的 ASIN 清单文件。</span></div></div>
+    </div>
+    <div style="background:#fff5f5;border-left:3px solid #e53e3e;border-radius:0 6px 6px 0;padding:6px 11px;margin-top:12px;font-size:12px;color:#7b1a1a;line-height:1.6">
+      ⚠️ <b>No text in images or videos</b> — all copy (headline, sub-headline, disclaimer) is rendered by the template system, not embedded in your assets.<br>
+      <span style="color:#999;font-size:11px">图片和视频素材中不可包含任何文字 — 所有文案由系统模板统一渲染，请勿在素材中嵌入文字。</span>
     </div>
   </div>`;
 
@@ -1035,24 +1062,24 @@ async function downloadExcel(){
     K('brand',addRow('Brand Name · 品牌名',g('brand'),cL,cV));
     K('layout',addRow('Layout Option · 版式',LAYOUT_NAMES[g('layout')]||'—',cL,cV));
     if(LL.sLines) addRow('Headline Placement · 标题位置',selText('placement'),cL,cV);
-    addRow('Text Color · 文字颜色',selText('color'),cL,cV);
+    K('color',addRow('Headline Text Color · 标题文字颜色',selText('color'),cL,cV));
     K('hl',addRow('Headline · 标题',g('hl'),cL,cV));
     K('sh',addRow('Sub-headline · 副标题',g('sh')||'N/A',cL,cV));
     const disc=g('disc');
     K('disc',addRow('Disclaimer · 免责声明',disc||'N/A',cL,cV));
-    if(disc) addRow('Disclaimer Color · 免责声明文字颜色',selText('disc-color'),cL,cV);
+    if(disc) K('dcolor',addRow('Disclaimer Color · 免责声明文字颜色',selText('disc-color'),cL,cV));
 
     /* 02 Campaign Assets */
     addSection('02  CAMPAIGN ASSETS · 广告素材信息');
     K('hero',addRow('Featured ASIN · 主推 ASIN',g('hero')||'N/A',aL,aV));
     const trackMethod=b.querySelector('input[name="track_method_'+v+'"]:checked')?.value||'';
     if(trackMethod==='direct'){
-      addRow('Tracking ASIN(s) · 追踪 ASIN',g('track'),aL,aV);
+      K('track',addRow('Tracking ASIN(s) · 追踪 ASIN',g('track'),aL,aV));
     } else if(trackMethod==='file'){
-      addRow('Tracking ASIN(s) · 追踪 ASIN','See attached ASIN List · 见附件 ASIN 清单',aL,aV);
+      K('track',addRow('Tracking ASIN(s) · 追踪 ASIN','See attached ASIN List · 见附件 ASIN 清单',aL,aV));
       const tf=g('track-file');if(tf) addRow('ASIN List File Name · ASIN 清单文件名',tf,aL,aV);
     } else {
-      addRow('Tracking ASIN(s) · 追踪 ASIN','—',aL,aV);
+      K('track',addRow('Tracking ASIN(s) · 追踪 ASIN','—',aL,aV));
     }
     K('url',addRow('Landing Page URL · 落地页链接',g('url'),aL,aV));
 
@@ -1105,9 +1132,11 @@ async function downloadExcel(){
   line('Layout:',{formula:en(ref('layout'))});
   line('Headline:',{formula:cnt(ref('hl'))});
   line('Sub-headline:',{formula:cnt(ref('sh'))});
+  line('Headline Text Color:',{formula:en(ref('color'))});
   line('Disclaimer:',{formula:cnt(ref('disc'))});
+  line('Disclaimer Color:',{formula:R.dcolor?en(ref('dcolor')):'"N/A"'});
   line('',null);
-  line('Hero ASIN:',{formula:ref('hero')});
+  line('Featured ASIN:',{formula:ref('hero')});
   line('Landing Page:',{formula:ref('url')});
   line('',null);
   line('Add Logo:',{formula:R.logo?'IF(LEFT('+ref('logo')+',3)="N/A","No (brand name already in headline)","Yes")':'"Yes"'});
