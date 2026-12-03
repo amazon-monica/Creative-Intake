@@ -427,6 +427,9 @@ mark.hl-spec{background:none !important;color:#b45309 !important;font-weight:600
 
 .copy-rules li .lang-zh b,.copy-rules li .lang-en b{margin-right:2px;}
 body:not(.lang-zh):not(.lang-en) .copy-rules li .lang-zh{display:block;color:#666;}
+
+/* v14: File Names section unframed, aligned with other sections */
+.pane-main .spec-notes-section{background:none !important;border:none !important;border-radius:0 !important;padding:0 !important;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 </head>
@@ -709,7 +712,7 @@ function validateUrl(v){
 function buildHTML(flow,n){
   const v=flow+n, isVid=flow==='vt'||flow==='vc', isCust=flow==='sc'||flow==='vc';
   const dMax=21;
-  const vcNote=flow==='vc'?'<div style="margin-top:6px;padding:5px 10px;background:#fff5f5;border-radius:5px;border-left:3px solid #e53e3e;font-size:13.5px;color:#7b1a1a">⚠️ Copy appears on start/end slate only — not during video playback. <span class="zh">· 文案仅显示在片头/片尾画面，视频播放时不显示。</span></div>':'';
+  const vcNote=flow==='vc'?'<div style="margin-top:6px;background:#fff5f5;border-left:3px solid #e53e3e;border-radius:0 6px 6px 0;padding:6px 11px;font-size:12px;color:#7b1a1a;line-height:1.6">⚠️ Copy appears on start/end slate only — not during video playback.<br><span>文案仅显示在片头/片尾画面，视频播放时不显示。</span></div>':'';
 
   // ── Section 01: Copy ──
   let copyS=`
@@ -838,8 +841,8 @@ function buildHTML(flow,n){
   let fileS=`
   <div class="section"><div class="section-title">03 &nbsp;Creative Files &nbsp;素材文件提交</div>
     <div style="background:#fff5f5;border-left:3px solid #e53e3e;border-radius:0 6px 6px 0;padding:6px 11px;margin-bottom:12px;font-size:12px;color:#7b1a1a;line-height:1.6">
-      ⚠️ <b>No text in images or videos</b> — all copy (headline, sub-headline, disclaimer) is rendered by the template system, not embedded in your assets.<br>
-      <span style="color:#999;font-size:11px">图片和视频素材中不可包含任何文字 — 所有文案由系统模板统一渲染，请勿在素材中嵌入文字。</span>
+      ⚠️ No text in images or videos — all copy (headline, sub-headline, disclaimer) is rendered by the template system, not embedded in your assets.<br>
+      <span>图片和视频素材中不可包含任何文字 — 所有文案由系统模板统一渲染，请勿在素材中嵌入文字。</span>
     </div>
     ${bgSelector}
     <div class="file-box" style="margin-top:12px">
